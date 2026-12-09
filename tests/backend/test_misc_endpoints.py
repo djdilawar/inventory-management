@@ -1,7 +1,6 @@
 """
 Tests for miscellaneous API endpoints (demand, backlog, spending).
 """
-import pytest
 
 
 class TestDemandEndpoints:

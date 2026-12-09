@@ -9,13 +9,37 @@ dependencies = [
     "pydantic>=2.5.0",
 ]
 
-[tool.uv]
-dev-dependencies = [
+[dependency-groups]
+dev = [
     "pytest>=8.0.0",
     "pytest-asyncio>=0.23.0",
     "httpx>=0.27.0",
     "pytest-cov>=4.1.0",
+    "ruff>=0.17.6",
+    "mypy>=2.4.1",
 ]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 120
+extend-exclude = [".venv"]
+
+[tool.ruff.lint]
+# E/W pycodestyle, F pyflakes, I import order, B bugbear, UP pyupgrade
+select = ["E", "W", "F", "I", "B", "UP"]
+# Keep typing.Optional/List annotations: server/CLAUDE.md documents them as the project style
+ignore = ["UP006", "UP035", "UP045"]
+
+[tool.ruff.lint.per-file-ignores]
+# conftest must put server/ on sys.path before importing the app
+"**/conftest.py" = ["E402"]
+
+[tool.mypy]
+python_version = "3.11"
+files = ["main.py", "mock_data.py"]
+check_untyped_defs = true
+warn_unused_ignores = true
+warn_redundant_casts = true
 
 [tool.hatch.build.targets.wheel]
 packages = ["."]

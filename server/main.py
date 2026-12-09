@@ -1,8 +1,20 @@
+from typing import Any, List, Optional
+
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
-from typing import List, Optional
 from pydantic import BaseModel
-from mock_data import inventory_items, orders, demand_forecasts, backlog_items, spending_summary, monthly_spending, category_spending, recent_transactions, purchase_orders
+
+from mock_data import (
+    backlog_items,
+    category_spending,
+    demand_forecasts,
+    inventory_items,
+    monthly_spending,
+    orders,
+    purchase_orders,
+    recent_transactions,
+    spending_summary,
+)
 
 app = FastAPI(title="Factory Inventory Management System")
 
@@ -228,12 +240,16 @@ def get_recent_transactions():
     return recent_transactions
 
 @app.get("/api/reports/quarterly")
-def get_quarterly_reports():
-    """Get quarterly performance reports"""
+def get_quarterly_reports(
+    warehouse: Optional[str] = None,
+    category: Optional[str] = None,
+    status: Optional[str] = None
+):
+    """Get quarterly performance reports, optionally filtered by warehouse, category and status"""
     # Calculate quarterly statistics from orders
-    quarters = {}
+    quarters: dict[str, dict[str, Any]] = {}
 
-    for order in orders:
+    for order in apply_filters(orders, warehouse, category, status):
         order_date = order.get('order_date', '')
         # Determine quarter
         if '2025-01' in order_date or '2025-02' in order_date or '2025-03' in order_date:
@@ -263,7 +279,7 @@ def get_quarterly_reports():
 
     # Calculate averages and fulfillment rate
     result = []
-    for q, data in quarters.items():
+    for data in quarters.values():
         if data['total_orders'] > 0:
             data['avg_order_value'] = round(data['total_revenue'] / data['total_orders'], 2)
             data['fulfillment_rate'] = round((data['delivered_orders'] / data['total_orders']) * 100, 1)
@@ -274,11 +290,18 @@ def get_quarterly_reports():
     return result
 
 @app.get("/api/reports/monthly-trends")
-def get_monthly_trends():
-    """Get month-over-month trends"""
+def get_monthly_trends(
+    warehouse: Optional[str] = None,
+    category: Optional[str] = None,
+    status: Optional[str] = None
+):
+    """Get month-over-month trends, optionally filtered by warehouse, category and status.
+
+    No month filter: the trend spans all months by design.
+    """
     months = {}
 
-    for order in orders:
+    for order in apply_filters(orders, warehouse, category, status):
         order_date = order.get('order_date', '')
         if not order_date:
             continue
