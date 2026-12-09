@@ -3,6 +3,7 @@ Script to generate sample data spread across all months of 2025
 """
 import json
 import random
+from collections import defaultdict
 from datetime import datetime, timedelta
 
 # Product catalog
@@ -123,7 +124,6 @@ with open('data/orders.json', 'w') as f:
 print(f"Generated {len(orders)} orders across 12 months of 2025")
 
 # Count orders per month
-from collections import defaultdict
 orders_per_month = defaultdict(int)
 for order in orders:
     month = order['order_date'][5:7]

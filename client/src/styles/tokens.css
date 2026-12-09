@@ -1,0 +1,146 @@
+/*
+ * Design tokens for the whole app.
+ * Raw palette first (matches the Tailwind values the components already used),
+ * then semantic tokens. Components should prefer the semantic names.
+ */
+:root {
+  /* ---- Raw palette ---- */
+  --slate-50: #f8fafc;
+  --slate-100: #f1f5f9;
+  --slate-200: #e2e8f0;
+  --slate-300: #cbd5e1;
+  --slate-400: #94a3b8;
+  --slate-500: #64748b;
+  --slate-600: #475569;
+  --slate-700: #334155;
+  --slate-800: #1e293b;
+  --slate-900: #0f172a;
+  --slate-950: #020617;
+
+  --blue-50: #eff6ff;
+  --blue-100: #dbeafe;
+  --blue-200: #bfdbfe;
+  --blue-300: #93c5fd;
+  --blue-400: #60a5fa;
+  --blue-500: #3b82f6;
+  --blue-600: #2563eb;
+  --blue-700: #1d4ed8;
+  --blue-800: #1e40af;
+
+  --green-50: #f0fdf4;
+  --green-100: #dcfce7;
+  --green-300: #86efac;
+  --green-600: #16a34a;
+  --green-800: #166534;
+  --emerald-100: #d1fae5;
+  --emerald-200: #a7f3d0;
+  --emerald-500: #10b981;
+  --emerald-600: #059669;
+  --emerald-800: #065f46;
+
+  --amber-50: #fffbeb;
+  --amber-100: #fef3c7;
+  --amber-300: #fcd34d;
+  --amber-500: #f59e0b;
+  --amber-600: #d97706;
+  --amber-800: #92400e;
+  --orange-200: #fed7aa;
+  --orange-600: #ea580c;
+
+  --red-50: #fef2f2;
+  --red-100: #fee2e2;
+  --red-200: #fecaca;
+  --red-500: #ef4444;
+  --red-600: #dc2626;
+  --red-800: #991b1b;
+
+  --violet-50: #f5f3ff;
+  --violet-300: #c4b5fd;
+  --violet-500: #8b5cf6;
+  --indigo-100: #e0e7ff;
+  --indigo-800: #3730a3;
+
+  /* ---- Semantic: surfaces and text ---- */
+  --bg: var(--slate-50);
+  --surface: #ffffff;
+  --surface-muted: var(--slate-50);
+  --surface-hover: var(--slate-100);
+  --border: var(--slate-200);
+  --border-strong: var(--slate-300);
+  --text: var(--slate-900);
+  --text-body: var(--slate-700);
+  --text-muted: var(--slate-500);
+  --text-subtle: var(--slate-400);
+
+  /* ---- Semantic: brand and status ---- */
+  --primary: var(--blue-600);
+  --primary-hover: var(--blue-700);
+  --primary-soft: var(--blue-50);
+  --primary-ring: rgba(37, 99, 235, 0.35);
+
+  --success: var(--emerald-600);
+  --success-bg: var(--emerald-100);
+  --success-fg: var(--emerald-800);
+  --warning: var(--orange-600);
+  --warning-bg: var(--orange-200);
+  --warning-fg: var(--amber-800);
+  --danger: var(--red-600);
+  --danger-bg: var(--red-200);
+  --danger-fg: var(--red-800);
+  --info: var(--blue-600);
+  --info-bg: var(--blue-100);
+  --info-fg: var(--blue-800);
+
+  /* ---- Shell ---- */
+  --sidebar-bg: var(--slate-900);
+  --sidebar-border: rgba(148, 163, 184, 0.12);
+  --sidebar-fg: #e2e8f0;
+  --sidebar-muted: #94a3b8;
+  --sidebar-hover-bg: rgba(148, 163, 184, 0.10);
+  --sidebar-active-bg: rgba(59, 130, 246, 0.16);
+  --sidebar-active-fg: #ffffff;
+  --sidebar-accent: var(--blue-500);
+  --sidebar-width: 248px;
+  --sidebar-collapsed: 72px;
+  --topbar-height: 64px;
+
+  /* ---- Layers ---- */
+  --z-filterbar: 140;
+  --z-topbar: 150;
+  --z-sidebar: 200;
+  --z-dropdown: 1000;
+  --z-modal: 2000;
+
+  /* ---- Spacing (4px scale) ---- */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-7: 2rem;
+  --space-8: 2.5rem;
+
+  /* ---- Radius and elevation ---- */
+  --radius-sm: 6px;
+  --radius: 10px;
+  --radius-lg: 14px;
+  --radius-full: 999px;
+  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04), 0 1px 3px rgba(15, 23, 42, 0.06);
+  --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.08), 0 2px 4px rgba(15, 23, 42, 0.04);
+  --shadow-lg: 0 20px 40px rgba(15, 23, 42, 0.16), 0 4px 12px rgba(15, 23, 42, 0.08);
+  --backdrop: rgba(15, 23, 42, 0.5);
+
+  /* ---- Typography ---- */
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --text-xs: 0.75rem;
+  --text-sm: 0.8125rem;
+  --text-base: 0.875rem;
+  --text-md: 0.9375rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.25rem;
+  --text-2xl: 1.625rem;
+  --text-3xl: 2rem;
+
+  --transition: 150ms ease;
+}

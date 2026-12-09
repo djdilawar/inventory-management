@@ -46,6 +46,10 @@ cd server && uv sync && uv run python main.py
 # Frontend (http://localhost:3000)
 cd client && npm install && npm run dev
 cd client && npm run build          # production build -> client/dist/
+cd client && npm run lint           # ESLint (eslint.config.js); npm run lint:fix to autofix
+cd client && npm run typecheck      # vue-tsc over .js and .vue (jsconfig.json, checkJs, non-strict)
+cd server && uv run ruff check . ../tests   # lint server + tests (config in server/pyproject.toml)
+cd server && uv run mypy            # type check main.py, mock_data.py
 
 # Backend tests: tests/ has no pyproject.toml, so borrow the server's env
 cd tests && uv run --project ../server pytest
@@ -53,7 +57,8 @@ cd tests && uv run --project ../server pytest backend/test_inventory.py::TestInv
 ```
 
 - Plain `uv run pytest` inside `tests/` (as `tests/README.md` says) fails with "program not found"; always pass `--project ../server`.
-- No linter, formatter, or frontend test runner is configured.
+- Lint and type checks must pass before a PR: `npm run lint`, `npm run typecheck` (client) and `uv run ruff check . ../tests`, `uv run mypy` (server). No formatter or frontend test runner is configured, so ESLint's formatting rules are off.
+- Ruff ignores UP006/UP035/UP045 on purpose: keep `typing.Optional`/`List` annotations, the style `server/CLAUDE.md` documents.
 - `scripts/start.sh` / `stop.sh` are macOS/Linux only; on Windows run the two servers separately.
 - Vite binds to IPv6 `localhost` only: use `http://localhost:3000`, not `127.0.0.1:3000`.
 
@@ -78,12 +83,12 @@ All HTTP goes through `client/src/api.js`, which hardcodes `http://localhost:800
 - `GET /api/dashboard/summary` - All filters (but `total_backlog_items` is always unfiltered)
 - `GET /api/demand`, `/api/backlog` - No filters; backlog adds `has_purchase_order` computed from `purchase_orders.json`
 - `GET /api/spending/*` - Summary, monthly, categories, transactions (no filters)
-- `GET /api/reports/quarterly`, `/api/reports/monthly-trends`
+- `GET /api/reports/quarterly`, `/api/reports/monthly-trends` - Filters: warehouse, category, status (no month: trends always span all months)
 
 ## Known Gaps
 - `api.js` calls `POST /api/purchase-orders` and `GET /api/purchase-orders/{backlogItemId}`, and `Dashboard.vue` uses them, but the server does not implement them yet (the `CreatePurchaseOrderRequest` model exists but is unused).
-- `client/src/views/Backlog.vue` exists but has no route in `main.js`.
-- `tests/README.md` lists `test_orders.py` and 51 tests; that file is missing, and the suite actually runs 40 tests.
+- `api.js` calls `GET/POST /api/tasks` and `DELETE/PATCH /api/tasks/{id}` (`App.vue` loads tasks on mount), but the server has no task routes, so every page logs a 404.
+- `tests/README.md` lists `test_orders.py` and 51 tests; that file is missing, and the suite actually runs 61 tests.
 
 ## Common Issues
 1. Use unique keys in v-for (not `index`) - use `sku`, `month`, etc.

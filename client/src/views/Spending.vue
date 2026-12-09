@@ -191,7 +191,7 @@ export default {
     const allMonthlySpending = ref([])
     const allCategorySpending = ref([])
     const allTransactions = ref([])
-    const summaryData = ref({})
+    const summaryData = /** @type {import('vue').Ref<Record<string, any>>} */ (ref({}))
     const allOrders = ref([])
 
     // Modal state
@@ -199,7 +199,7 @@ export default {
     const selectedCostData = ref(null)
 
     // Use shared filters
-    const { selectedPeriod, getCurrentFilters } = useFilters()
+    const { selectedPeriod } = useFilters()
 
     // Monthly spending chart always shows all months (not filtered)
     const monthlySpending = computed(() => {
@@ -448,7 +448,6 @@ export default {
     }
 
     const handleTransactionClick = (transaction) => {
-      console.log('Transaction clicked:', transaction)
       alert(`Transaction Details:\n\nID: ${transaction.id}\nDescription: ${transaction.description}\nVendor: ${transaction.vendor}\nDate: ${formatDateShort(transaction.date)}\nAmount: $${transaction.amount.toLocaleString()}`)
     }
 
@@ -501,11 +500,11 @@ export default {
 }
 
 .stat-change.positive {
-  color: #059669;
+  color: var(--emerald-600);
 }
 
 .stat-change.negative {
-  color: #dc2626;
+  color: var(--red-600);
 }
 
 .change-icon {
@@ -527,7 +526,7 @@ export default {
   display: flex;
   align-items: center;
   gap: 0.5rem;
-  color: #64748b;
+  color: var(--slate-500);
 }
 
 .legend-dot {
@@ -536,12 +535,12 @@ export default {
   border-radius: 3px;
 }
 
-.legend-dot.procurement { background: #3b82f6; }
-.legend-dot.operational { background: #8b5cf6; }
-.legend-dot.labor { background: #10b981; }
-.legend-dot.overhead { background: #f59e0b; }
-.legend-dot.revenue-color { background: #0f172a; }
-.legend-dot.cost-color { background: #ef4444; }
+.legend-dot.procurement { background: var(--blue-500); }
+.legend-dot.operational { background: var(--violet-500); }
+.legend-dot.labor { background: var(--emerald-500); }
+.legend-dot.overhead { background: var(--amber-500); }
+.legend-dot.revenue-color { background: var(--slate-900); }
+.legend-dot.cost-color { background: var(--red-500); }
 
 .stats-grid-finance {
   display: grid;
@@ -551,21 +550,21 @@ export default {
 }
 
 .revenue-card {
-  border-left: 4px solid #0f172a;
+  border-left: 4px solid var(--slate-900);
 }
 
 .cost-card {
-  border-left: 4px solid #ef4444;
+  border-left: 4px solid var(--red-500);
 }
 
 .profit-card {
-  border-left: 4px solid #3b82f6;
+  border-left: 4px solid var(--blue-500);
 }
 
 .stat-meta {
   margin-top: 0.5rem;
   font-size: 0.813rem;
-  color: #64748b;
+  color: var(--slate-500);
 }
 
 .bar-group-revenue {
@@ -597,11 +596,11 @@ export default {
 }
 
 .revenue-bar {
-  background: #0f172a;
+  background: var(--slate-900);
 }
 
 .cost-bar {
-  background: #ef4444;
+  background: var(--red-500);
 }
 
 .revenue-bar:hover, .cost-bar:hover {
@@ -625,8 +624,8 @@ export default {
   justify-content: space-between;
   padding-right: 1rem;
   font-size: 0.75rem;
-  color: #94a3b8;
-  border-right: 1px solid #e2e8f0;
+  color: var(--slate-400);
+  border-right: 1px solid var(--slate-200);
 }
 
 .chart-area {
@@ -676,10 +675,10 @@ export default {
   border-radius: 6px 6px 0 0;
 }
 
-.bar-segment.procurement { background: #3b82f6; }
-.bar-segment.operational { background: #8b5cf6; }
-.bar-segment.labor { background: #10b981; }
-.bar-segment.overhead { background: #f59e0b; }
+.bar-segment.procurement { background: var(--blue-500); }
+.bar-segment.operational { background: var(--violet-500); }
+.bar-segment.labor { background: var(--emerald-500); }
+.bar-segment.overhead { background: var(--amber-500); }
 
 .bar-segment:hover {
   opacity: 0.8;
@@ -689,12 +688,12 @@ export default {
   margin-top: 0.5rem;
   font-size: 0.75rem;
   font-weight: 600;
-  color: #64748b;
+  color: var(--slate-500);
 }
 
 .two-column-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(450px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(450px, 100%), 1fr));
   gap: 1.75rem;
 }
 
@@ -718,26 +717,26 @@ export default {
 
 .category-name {
   font-weight: 600;
-  color: #0f172a;
+  color: var(--slate-900);
 }
 
 .category-amount {
   font-weight: 700;
-  color: #2563eb;
+  color: var(--blue-600);
   font-size: 1.125rem;
 }
 
 .category-bar-container {
   width: 100%;
   height: 8px;
-  background: #f1f5f9;
+  background: var(--slate-100);
   border-radius: 4px;
   overflow: hidden;
 }
 
 .category-bar {
   height: 100%;
-  background: linear-gradient(90deg, #3b82f6 0%, #2563eb 100%);
+  background: linear-gradient(90deg, var(--blue-500) 0%, var(--blue-600) 100%);
   border-radius: 4px;
   transition: width 0.6s ease;
 }
@@ -749,7 +748,7 @@ export default {
 }
 
 .percentage {
-  color: #64748b;
+  color: var(--slate-500);
 }
 
 .change {
@@ -757,11 +756,11 @@ export default {
 }
 
 .change.positive {
-  color: #059669;
+  color: var(--emerald-600);
 }
 
 .change.negative {
-  color: #dc2626;
+  color: var(--red-600);
 }
 
 .transactions-card {
@@ -782,7 +781,7 @@ export default {
 .transactions-table thead {
   position: sticky;
   top: 0;
-  background: #f8fafc;
+  background: var(--slate-50);
   z-index: 1;
 }
 
@@ -790,11 +789,11 @@ export default {
   text-align: left;
   padding: 0.625rem 0.75rem;
   font-weight: 600;
-  color: #475569;
+  color: var(--slate-600);
   font-size: 0.75rem;
   text-transform: uppercase;
   letter-spacing: 0.05em;
-  border-bottom: 1px solid #e2e8f0;
+  border-bottom: 1px solid var(--slate-200);
 }
 
 .transactions-table th.text-right {
@@ -803,7 +802,7 @@ export default {
 
 .transactions-table td {
   padding: 0.75rem 0.75rem;
-  border-bottom: 1px solid #f1f5f9;
+  border-bottom: 1px solid var(--slate-100);
   font-size: 0.875rem;
 }
 
@@ -813,37 +812,37 @@ export default {
 }
 
 .transactions-table tbody tr:hover {
-  background: #f8fafc;
+  background: var(--slate-50);
 }
 
 .transactions-table tbody tr.clickable-row:hover {
-  background: #eff6ff;
+  background: var(--blue-50);
 }
 
 .transaction-id {
-  color: #64748b;
+  color: var(--slate-500);
   font-weight: 500;
   font-family: 'Monaco', 'Courier New', monospace;
   font-size: 0.813rem;
 }
 
 .transaction-description {
-  color: #0f172a;
+  color: var(--slate-900);
   font-weight: 500;
 }
 
 .transaction-vendor {
-  color: #64748b;
+  color: var(--slate-500);
 }
 
 .transaction-date {
-  color: #64748b;
+  color: var(--slate-500);
   font-size: 0.813rem;
 }
 
 .transaction-amount {
   font-weight: 700;
-  color: #0f172a;
+  color: var(--slate-900);
 }
 
 .text-right {
